@@ -1,0 +1,4059 @@
+/* ============================================ */
+/* ===== 1. БАЗОВЫЕ СТИЛИ, ПЕРЕМЕННЫЕ, СБРОС ===== */
+/* ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* ЦВЕТОВАЯ ПАЛИТРА */
+    --color-dark-brown: #422F28;
+    --color-red-brown: #5E2611;
+    --color-beige: #CDB89D;
+    --color-olive: #6A6F4C;
+    --color-light-beige: #F5F0E8;
+    --color-white: #FFFFFF;
+    --color-light-gray: #f8f9fa;
+    --color-gray: #6c757d;
+    --color-dark: #343a40;
+
+    /* ГРАДИЕНТЫ */
+    --gradient-primary: linear-gradient(135deg, var(--color-red-brown), var(--color-dark-brown));
+    --gradient-secondary: linear-gradient(135deg, var(--color-olive), var(--color-beige));
+    --gradient-light: linear-gradient(135deg, var(--color-light-beige), var(--color-white));
+    --gradient-card: linear-gradient(135deg, var(--color-white), var(--color-light-beige));
+
+    /* ТЕНИ */
+    --shadow-sm: 0 2px 8px rgba(66, 47, 40, 0.08);
+    --shadow-md: 0 4px 16px rgba(66, 47, 40, 0.12);
+    --shadow-lg: 0 8px 32px rgba(66, 47, 40, 0.15);
+    --shadow-hover: 0 12px 40px rgba(66, 47, 40, 0.2);
+
+    /* ЗАКРУГЛЕНИЯ */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+
+    /* АНИМАЦИИ */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+
+    /* Шрифты Текста === */
+    --font-heading: 'EB Garamond', 'Times New Roman', serif;
+    --font-body: 'Raleway', 'Segoe UI', sans-serif;
+}
+
+/* ============================================ */
+/* ===== 2. ТИПОГРАФИКА, ОСНОВНЫЕ СТИЛИ ШРИФТОВ ===== */
+/* ============================================ */
+
+html,
+body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-dark-brown);
+    background: var(--gradient-light);
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--color-dark-brown);
+}
+
+h1 {
+    font-size: 2.5rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+h2 {
+    font-size: 2rem;
+    color: var(--color-red-brown);
+}
+
+
+h3 {
+    font-size: 1.5rem;
+    color: var(--color-red-brown);
+}
+
+
+h4 {
+    font-size: 1.25rem;
+    color: var(--color-dark-brown);
+}
+
+
+/* ОСНОВНОЙ ТЕКСТ */
+p,
+.text-body,
+div,
+span,
+li,
+td,
+th,
+.book-author,
+.book-description,
+.book-genre,
+.book-year,
+.book-rating {
+    font-family: var(--font-body) !important;
+    color: var(--color-dark-brown);
+}
+
+p,
+.text-body {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-dark-brown);
+}
+
+/* ССЫЛКИ */
+a {
+    font-family: var(--font-body) !important;
+    text-decoration: none;
+}
+
+/* КНОПКИ И ФОРМЫ */
+button,
+input,
+select,
+textarea,
+.btn-primary,
+.btn-secondary,
+.btn-add-library,
+.heart-button,
+.heart-button-clean {
+    font-family: var(--font-body) !important;
+}
+
+/* НАВИГАЦИЯ */
+.navbar,
+.nav-links a,
+.logo,
+.mobile-nav a {
+    font-family: var(--font-heading) !important;
+}
+
+/* КАРТОЧКИ КНИГ */
+.book-title,
+.book-card h3,
+.book-card-slider h3 {
+    font-family: var(--font-heading) !important;
+}
+
+.book-author,
+.book-description,
+.book-genre,
+.book-year,
+.book-rating {
+    font-family: var(--font-body) !important;
+}
+
+/* ПОИСК И ФИЛЬТРЫ */
+.search-section h2,
+.search-section h3,
+.filters-header h3 {
+    font-family: var(--font-heading) !important;
+}
+
+.search-section p,
+.filter-group label,
+.popular-tag {
+    font-family: var(--font-body) !important;
+}
+
+/* ГЕРОЙ СЕКЦИЯ */
+.hero-section h1,
+.hero-section p {
+    font-family: var(--font-heading) !important;
+}
+
+.hero-section .btn-primary,
+.hero-section .btn-secondary {
+    font-family: var(--font-body) !important;
+}
+
+/* МЕЛКИЙ ТЕКСТ */
+small,
+.text-small {
+    font-size: 0.875rem;
+    color: var(--color-gray);
+}
+
+/* ПОДЗАГОЛОВКИ */
+.subtitle {
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-olive);
+}
+
+/* ============================================ */
+/* ===== 3. ОБЩИЕ КОМПОНЕНТЫ ===== */
+/* ============================================ */
+
+/* ----- НАВИГАЦИЯ ----- */
+.navbar {
+    background: var(--gradient-primary);
+    backdrop-filter: blur(20px);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-md);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.nav-logo {
+    height: 70px;
+    width: auto;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    transition: transform var(--transition-fast);
+}
+
+.nav-brand:hover .nav-logo {
+    transform: scale(1.05);
+}
+
+.logo {
+    margin: 0;
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 2rem !important;
+}
+
+.logo {
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--color-beige), var(--color-white));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--color-beige);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    transition: var(--transition-normal);
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: var(--color-white);
+    background: rgba(205, 184, 157, 0.1);
+    transform: translateY(-2px);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--color-beige);
+    transition: var(--transition-normal);
+    transform: translateX(-50%);
+}
+
+.nav-links a:hover::after {
+    width: 80%;
+}
+
+/* БУРГЕР-МЕНЮ */
+.burger-menu {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.burger-line {
+    width: 25px;
+    height: 3px;
+    background: var(--color-beige);
+    margin: 2px 0;
+    transition: var(--transition-normal);
+    border-radius: 2px;
+}
+
+.burger-menu.active .burger-line:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.burger-menu.active .burger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-menu.active .burger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+.mobile-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mobile-nav.active {
+    display: flex;
+    flex-direction: column;
+    animation: slideDown 0.3s ease;
+}
+
+.mobile-nav a {
+    color: var(--color-beige);
+    text-decoration: none;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition-normal);
+}
+
+.mobile-nav a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--color-white);
+}
+
+/* ----- ОСНОВНОЙ КОНТЕНТ (ОБЩИЙ) ----- */
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: calc(100vh - 80px);
+}
+
+/* ----- КНОПКИ ----- */
+.btn-primary,
+.btn-secondary,
+.btn-add-library {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body) !important;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    height: 48px;
+    background: var(--gradient-primary);
+    color: var(--color-white);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    background: var(--gradient-primary);
+}
+
+
+.btn-primary:hover::before,
+.btn-secondary:hover::before {
+    left: 100%;
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    height: 48px;
+    background: transparent;
+    color: var(--color-red-brown);
+    border: 2px solid var(--color-red-brown);
+}
+
+.btn-secondary:hover {
+    background: var(--color-red-brown);
+    color: var(--color-white);
+    transform: translateY(-2px);
+}
+
+
+.btn-add-library {
+    background: transparent;
+    border-color: var(--color-red-brown);
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-red-brown);
+    color: var(--color-red-brown) !important;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-add-library:hover {
+    box-shadow: var(--shadow-hover);
+    background: linear-gradient(135deg, var(--color-red-brown), var(--color-dark-brown)) !important;
+    color: var(--color-white) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Кнопка избранного – чистая, без фона и границы */
+.heart-button,
+.heart-button-clean {
+    background: none !important;
+    border: none !important;
+    padding: 0.5rem !important;
+    width: auto !important;
+    height: auto !important;
+    color: var(--color-red-brown) !important;
+    font-size: 1.5rem !important;
+    cursor: pointer !important;
+    transition: transform var(--transition-fast), translate var(--transition-fast) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1;
+}
+
+.heart-button:hover,
+.heart-button-clean:hover {
+    transform: scale(1.1) translateY(-1px) !important;
+    background: none !important;
+}
+
+.heart-button.active {
+    animation: heartBeat 0.6s ease;
+}
+
+.btn-clear {
+    background: transparent;
+    color: var(--color-red-brown);
+    border: 2px solid var(--color-red-brown);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-clear:hover {
+    background: var(--color-red-brown);
+    color: var(--color-white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-edit {
+    background: rgba(52, 152, 219, 0.1);
+    color: #3498db;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    transition: all var(--transition-fast);
+}
+
+.btn-edit:hover {
+    background: #3498db;
+    color: white;
+}
+
+.btn-delete {
+    background: #e74c3c1a;
+    color: var(--error);
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    transition: all var(--transition-fast);
+}
+
+.btn-delete:hover {
+    background: #e84646;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-add {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    transition: all var(--transition-fast);
+    margin: 1rem;
+}
+
+.btn-add:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+
+
+
+.btn-approve {
+    background: #bdffd8;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    transition: all var(--transition-fast);
+}
+
+.btn-approve:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    background: #27ae60;
+    color: white;
+}
+
+
+
+.password-btn {
+    width: auto;
+    min-width: 200px;
+    margin-top: 1rem;
+}
+
+
+/* ----- КАРТОЧКИ КНИГ (ОБЩИЕ) ----- */
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.book-card {
+    background: var(--gradient-card);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-normal);
+    border: 1px solid rgba(205, 184, 157, 0.3);
+    display: flex;
+    flex-direction: column;
+    height: 420px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    width: 280px;
+}
+
+.book-card,
+.book-card-slider {
+    background: var(--gradient-card);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-normal);
+    border: 1px solid rgba(205, 184, 157, 0.3);
+    display: flex;
+    flex-direction: column;
+    height: 420px;
+    width: 280px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.book-card:hover,
+.book-card-slider:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-hover);
+}
+
+.book-card *,
+.book-card-slider * {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.book-cover {
+    width: 100%;
+    height: 200px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    position: relative;
+    background: rgba(255, 255, 255, 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: var(--transition-normal);
+}
+
+.book-card:hover .book-cover img,
+.book-card-slider:hover .book-cover img {
+    transform: scale(1.05);
+}
+
+.book-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: 0.5rem;
+    min-height: 150px;
+    padding: 0.5rem 0;
+
+}
+
+.book-card .book-details,
+.book-card-slider .book-details {
+    padding: 0;
+}
+
+.book-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-dark-brown);
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0 0 0.5rem 0;
+    min-height: 2.6em;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+}
+
+.book-author {
+    font-size: 0.9rem;
+    line-height: 1.2;
+    font-weight: 600;
+    color: var(--color-red-brown) !important;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0.25rem 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin: 0 0 1rem 0 !important;
+    min-height: 1.2em;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+}
+
+.book-description {
+    font-size: 0.85rem;
+    color: var(--color-dark-brown) !important;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+    margin: 0.5rem 0;
+    opacity: 0.9;
+}
+
+.book-main-actions,
+.slider-book-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    padding-bottom: 15px;
+    border-top: 1px solid rgba(205, 184, 157, 0.3);
+}
+
+.book-genre,
+.book-year,
+.book-rating {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    margin: 0.2rem 0;
+    padding: 0.2rem 0;
+    border-bottom: 1px solid rgba(205, 184, 157, 0.2);
+}
+
+.book-rating {
+    border-bottom: none;
+    font-weight: 600;
+}
+
+.book-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0.75rem 0;
+}
+
+/* ----- СЛАЙДЕРЫ ----- */
+.books-slider {
+    position: relative;
+    margin: 2rem 0;
+}
+
+.books-slider-track {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 1rem 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.books-slider-track::-webkit-scrollbar {
+    display: none;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--surface);
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    z-index: 10;
+    transition: all var(--transition-normal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    background: var(--gradient-primary);
+    color: white;
+    width: 40px;
+    height: 40px;
+}
+
+.slider-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.slider-btn.left {
+    left: -20px;
+}
+
+.slider-btn.right {
+    right: -20px;
+}
+
+.book-card-slider {
+    flex: 0 0 280px;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    background: var(--gradient-card);
+    padding: 1.5rem;
+    border: 1px solid rgba(205, 184, 157, 0.3);
+    width: 280px;
+    height: 420px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-card-slider:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-hover);
+}
+
+.book-card-slider .book-details {
+    padding: 1rem 0.5rem 0.5rem;
+    gap: 0.5rem;
+}
+
+.book-card-slider .book-title {
+    font-size: 1rem;
+    min-height: 2.4em;
+}
+
+.book-card-slider .book-author {
+    font-size: 0.85rem;
+}
+
+.book-card-slider .book-cover,
+.book-card .book-cover {
+    position: relative;
+}
+
+/* ----- ФОРМЫ И ПОЛЯ ВВОДА ----- */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--color-dark-brown);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--color-beige);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: var(--transition-normal);
+    background: var(--color-white);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-olive);
+    box-shadow: 0 0 0 3px rgba(106, 111, 76, 0.1);
+}
+
+.form-group input[type="checkbox"] {
+    width: auto;
+    margin-right: 0.5rem;
+}
+
+.form-label {
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--color-dark-brown);
+    margin-bottom: 0.5rem;
+    display: block;
+    font-size: 0.95rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--color-beige);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: all var(--transition-normal);
+    background: var(--color-white);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--color-olive);
+    box-shadow: 0 0 0 3px rgba(106, 111, 76, 0.1);
+}
+
+/* ВЫПАДАЮЩИЕ МЕНЮ И СЕЛЕКТЫ */
+select {
+    appearance: none;
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 3rem;
+}
+
+
+
+/* ----- МОДАЛЬНЫЕ ОКНА ----- */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(44, 44, 44, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+
+    background: rgba(66, 47, 40, 0.8);
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    /**/
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalSlideIn 0.3s ease;
+}
+
+.modal-content {
+    background: var(--gradient-card);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(205, 184, 157, 0.5);
+}
+
+.modal-header {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--color-beige);
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-light);
+    transition: color var(--transition-fast);
+
+    color: var(--color-gray);
+    transition: var(--transition-normal);
+    /**/
+}
+
+.close-modal:hover {
+    color: var(--text-primary);
+
+    transform: scale(1.1);
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+
+
+@keyframes notificationSlideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ----- АНИМАЦИИ И КЛЮЧЕВЫЕ КАДРЫ ----- */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartBeat {
+    0% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.2);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    75% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes formSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Плавное появление элементов */
+.book-card,
+.search-section,
+.books-section {
+    animation: fadeInUp 0.6s ease;
+}
+
+/* ----- СКРОЛЛБАР ----- */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--accent-color);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-light-beige);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-light);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-beige);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-olive);
+}
+
+/* ----- ЛОАДЕРЫ ----- */
+.loading,
+.loading-slider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    color: var(--text-light);
+    gap: 0.5rem;
+}
+
+.loading::before,
+.loading-slider::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--accent-color);
+    border-top: 2px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    color: var(--color-gray);
+}
+
+.loading::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-beige);
+    border-top: 2px solid var(--color-olive);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-left: 0.5rem;
+}
+
+.loading-slider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    color: var(--color-gray);
+    font-style: italic;
+}
+
+.loading-slider::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-beige);
+    border-top: 2px solid var(--color-olive);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-left: 0.5rem;
+}
+
+/* ----- БЕЙДЖИ И МЕТКИ ----- */
+.original-badge {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 600;
+    display: inline-block;
+    font-size: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.book-rating-badge {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--text-primary);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    font-size: 0.75rem;
+    color: var(--color-red-brown);
+    /**/
+}
+
+.new-badge {
+    background: rgba(245, 158, 11, 0.95);
+    color: var(--color-white);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.rating-badge {
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--color-dark-brown);
+    border: 2px solid;
+}
+
+.book-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-md);
+}
+
+.book-badge::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1));
+    border-radius: var(--radius-sm);
+    z-index: -1;
+}
+
+
+
+/* ============================================ */
+/* ===== 4. СТИЛИ ДЛЯ КОНКРЕТНЫХ СТРАНИЦ ===== */
+/* ============================================ */
+
+/* ----- 4.1. ГЛАВНАЯ СТРАНИЦА (index.php) ----- */
+.hero-section {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: var(--radius-lg);
+    margin: 2rem 0;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.hero-section h1 {
+    color: white;
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-section p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 2rem;
+    line-height: 1.4;
+    margin-bottom: 3rem;
+    color: var(--color-beige);
+    font-weight: 500;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.hero-section .btn-primary {
+    background: linear-gradient(135deg, var(--color-beige), #e8d8c9) !important;
+    color: var(--color-dark-brown) !important;
+    border: 2px solid var(--color-beige) !important;
+}
+
+.hero-section .btn-secondary {
+    background: transparent !important;
+    color: var(--color-beige) !important;
+    border: 2px solid var(--color-beige) !important;
+}
+
+.hero-section .btn-secondary:hover {
+    background: var(--color-beige) !important;
+    color: var(--color-dark-brown) !important;
+}
+
+
+/* Домашние секции */
+.home-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.books-section {
+    background: var(--surface);
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(156, 138, 126, 0.1);
+}
+
+/* Рекомендации */
+.recommended-book-card {
+    background: linear-gradient(90deg, #fdfdfc, #f7f2eb);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    border: 1px solid #efe8de;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.recommended-book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.recommended-book-top {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem;
+}
+
+.recommended-book-cover {
+    width: 100px;
+    height: 140px;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+
+.recommended-book-cover2 {
+    width: 150px;
+    height: 180px;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.recommended-book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.recommended-book-info {
+    flex: 1;
+}
+
+.recommended-book-info .book-title {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+}
+
+.recommended-book-bottom {
+    padding: 0 1.5rem 1.5rem;
+    margin-top: auto;
+}
+
+.recommended-book-description {
+    font-size: var(--text-sm);
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.recommended-book-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    border-top: 1px solid #eae2d4;
+    padding-top: 1rem;
+    margin-top: 1rem;
+}
+
+/* Популярные поиски */
+.popular-searches {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.popular-tag {
+    background: rgba(156, 138, 126, 0.1);
+    border: 1px solid rgba(156, 138, 126, 0.2);
+    color: var(--primary-dark);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.popular-tag:hover {
+    background: rgba(156, 138, 126, 0.2);
+    transform: translateY(-1px);
+}
+
+/* Поиск и фильтры (на главной) */
+.search-section {
+    background: var(--surface);
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 3rem;
+    background: var(--gradient-card);
+    border: 1px solid rgba(205, 184, 157, 0.3);
+}
+
+.search-main {
+    margin-bottom: 2rem;
+}
+
+.search-form-container {
+    margin-bottom: 1.5rem;
+}
+
+.search-form {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+#bookSearch {
+    flex: 1;
+    min-width: 300px;
+    padding: 1rem;
+    border: 1px solid rgba(156, 138, 126, 0.2);
+    border-radius: var(--radius-md);
+    font-size: var(--text-base);
+    transition: all var(--transition-fast);
+    background: var(--background);
+}
+
+#bookSearch:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(156, 138, 126, 0.1);
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 300px;
+    padding: 1rem;
+    border: 2px solid var(--color-beige);
+    border-radius: var(--radius-lg);
+    font-size: 1rem;
+    transition: var(--transition-normal);
+}
+
+.search-form input:focus {
+    outline: none;
+    border-color: var(--color-olive);
+    box-shadow: 0 0 0 3px rgba(106, 111, 76, 0.1);
+}
+
+.filters-panel {
+    background: var(--background);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(156, 138, 126, 0.1);
+    margin-top: 1rem;
+    background: rgba(245, 240, 232, 0.8);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(10px);
+}
+
+.filters-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.filter-group label {
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+}
+
+.filter-group select,
+.filter-group input {
+    padding: 0.75rem;
+    border: 1px solid rgba(156, 138, 126, 0.2);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-size: var(--text-base);
+}
+
+.year-range {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.year-range input {
+    flex: 1;
+}
+
+/* Результаты поиска — компактные карточки */
+.search-results .books-grid {
+    gap: 20px !important;
+    margin-bottom: 15px !important;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
+}
+
+.search-results .book-card {
+    height: auto !important;
+    padding: 1rem !important;
+    width: 100% !important;
+    max-width: 280px !important;
+    margin: 0 auto !important;
+}
+
+.search-results .book-cover {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 2 / 3 !important;
+    margin-bottom: 0.75rem !important;
+}
+
+.search-results .book-cover img {
+    object-fit: cover !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.search-results .book-details {
+    padding: 0.5rem 0 0 0 !important;
+    gap: 0.25rem !important;
+}
+
+.search-results .book-title {
+    font-size: 1.2rem !important;
+    line-height: 1.3 !important;
+    margin-bottom: 0.25rem !important;
+    height: auto !important;
+    min-height: 2.4em !important;
+}
+
+.search-results .book-author {
+    font-size: 1.0rem !important;
+    margin-bottom: 0.5rem !important;
+    height: auto !important;
+    white-space: normal !important;
+}
+
+.search-results .book-main-actions {
+    gap: 0.375rem !important;
+    padding-top: 0.5rem !important;
+    margin-top: 0 !important;
+}
+
+/* Пустые состояния */
+.no-results {
+    text-align: center;
+    padding: 3rem;
+    color: var(--color-gray);
+}
+
+.no-results ul {
+    list-style: none;
+    padding: 1rem 0;
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.no-results li {
+    padding: 0.5rem 0;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.no-results li:before {
+    content: "•";
+    color: var(--color-olive);
+    position: absolute;
+    left: 0;
+}
+
+.search-end-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2rem;
+    color: var(--color-gray);
+    font-style: italic;
+    border-top: 1px solid var(--color-beige);
+    margin-top: 1rem;
+}
+
+.load-more-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+/* Стили для главной страницы */
+.home-sections .books-slider-track {
+    gap: 0.75rem;
+    padding: 0.5rem 0.25rem;
+    margin: 0 -0.25rem;
+}
+
+.home-sections .books-grid {
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.home-sections .book-card .book-cover,
+.home-sections .book-card-slider .book-cover {
+    height: 250px !important;
+    min-height: 250px !important;
+    overflow: hidden;
+}
+
+.home-sections .book-card,
+.home-sections .book-card-slider {
+    height: 470px !important;
+}
+
+
+.home-sections .book-card .book-cover img,
+.home-sections .book-card-slider .book-cover img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+}
+
+
+.home-sections .book-card .book-details,
+.home-sections .book-card-slider .book-details {
+    padding: 1rem 0.75rem !important;
+    gap: 0.25rem !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.home-sections .book-title {
+    display: -webkit-box !important;
+ 
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-height: 2.4em !important;
+    line-height: 1.2 !important;
+    font-size: 0.95rem !important;
+    height: 2.4em !important;
+    margin-bottom: 0.25rem !important;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+}
+
+.home-sections .book-author {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    max-width: 100% !important;
+    min-height: 1.1em !important;
+    height: 1.1em !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    color: var(--color-gray) !important;
+    font-size: 1.0rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 0.5rem !important;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+}
+.section-divider {
+    border-top: 1.5px solid var(--color-beige);
+    margin: 2rem 0 1rem 0;
+}
+
+.home-sections .book-main-actions,
+.home-sections .slider-book-actions {
+    display: flex !important;
+    gap: 0.375rem !important;
+    align-items: center !important;
+    margin-top: 1.0rem !important;
+    padding-top: 0.5rem !important;
+    border-top: 1px solid rgba(205, 184, 157, 0.3) !important;
+}
+
+.home-sections .book-card,
+.home-sections .book-card-slider {
+    animation: cardAppear 0.5s ease-out;
+}
+
+/* Увеличение текста на главной */
+.home-sections .book-title {
+    font-size: 1.2rem !important;
+    line-height: 1.3 !important;
+}
+
+.home-sections .book-author {
+    font-size: 1.0rem !important;
+}
+
+
+
+.home-sections .book-card .book-details,
+.home-sections .book-card-slider .book-details {
+    gap: 0.125rem !important;
+    padding: 0.75rem 0.5rem 0.5rem !important;
+}
+
+
+/* ----- 4.3. ИЗБРАННОЕ (favorites.php) ----- */
+.folders-nav {
+    background: linear-gradient(90deg, #fdfdfc, #f7f2eb);
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    margin: 1.5rem 0;
+    border: 1px solid rgba(156, 138, 126, 0.1);
+}
+
+.folders-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.folder-btn {
+    background: rgba(156, 138, 126, 0.1);
+    border: 1px solid rgba(156, 138, 126, 0.2);
+    color: var(--primary-dark);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-weight: 500;
+}
+
+.folder-btn:hover {
+    background: rgba(156, 138, 126, 0.2);
+    transform: translateY(-1px);
+}
+
+.folder-btn.active {
+    background: var(--gradient-primary);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.empty-folder,
+.select-folder {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-light);
+}
+
+.empty-folder p,
+.select-folder p {
+    font-size: var(--text-lg);
+    margin-bottom: 1.5rem;
+}
+
+/* Модальное окно избранного */
+.favorite-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(66, 47, 40, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.favorite-modal-content {
+    background: var(--gradient-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-hover);
+    max-width: 400px;
+    width: 90%;
+    max-height: 70vh;
+    overflow-y: auto;
+    border: 1px solid rgba(205, 184, 157, 0.5);
+    position: relative;
+    animation: modalSlideIn 0.3s ease;
+    margin: 0 auto;
+}
+
+.favorite-modal-header {
+    background: var(--gradient-primary);
+    color: var(--color-white);
+    padding: 1rem;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.favorite-modal-header h3 {
+    color: var(--color-white) !important;
+    margin: 0 !important;
+    font-size: 1.5rem !important;
+    font-weight: 600;
+}
+
+.folders-list {
+    padding: 0.75rem;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.folder-item {
+    padding: 0.5rem;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+    border: 1px solid transparent;
+    margin-bottom: 0.25rem;
+}
+
+.folder-item:hover {
+    background: rgba(205, 184, 157, 0.1) !important;
+    border-color: var(--color-beige) !important;
+    transform: translateX(5px) !important;
+}
+
+.folder-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--color-dark-brown);
+    font-size: 0.8rem;
+}
+
+.folder-checkbox {
+    width: 14px;
+    height: 14px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--color-beige);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.folder-checkbox:checked {
+    background: var(--color-olive) !important;
+    border-color: var(--color-olive) !important;
+}
+
+.folder-checkbox:checked::after {
+    content: '✓' !important;
+    color: white !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    font-size: 0.6rem !important;
+    font-weight: bold !important;
+}
+
+.folder-name {
+    font-size: 0.8rem;
+    color: var(--color-dark-brown);
+}
+
+.new-folder-form {
+    padding: 0.75rem;
+    border-top: 1px solid var(--color-beige);
+    display: flex;
+    gap: 0.5rem;
+    background: rgba(245, 240, 232, 0.5);
+}
+
+.new-folder-input {
+    flex: 1;
+    padding: 0.5rem;
+    border: 1px solid var(--color-beige);
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    background: var(--color-white);
+    transition: all var(--transition-normal);
+}
+
+.new-folder-input:focus {
+    outline: none;
+    border-color: var(--color-olive);
+    box-shadow: 0 0 0 2px rgba(106, 111, 76, 0.1);
+}
+
+.modal-actions {
+    padding: 0.75rem;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    border-top: 1px solid rgba(205, 184, 157, 0.3);
+}
+
+
+
+/* ----- 4.4. ПРОФИЛЬ (profile.php) ----- */
+.profile-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.profile-title {
+    font-family: var(--font-heading);
+    color: var(--color-dark-brown);
+    margin-bottom: 2rem;
+    text-align: left;
+    font-size: 1.875rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    margin-top: 20px !important;
+}
+
+.profile-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    width: 100%;
+    align-items: stretch;
+    max-width: none !important;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    padding: 2rem;
+}
+
+.info-card,
+.stats-card {
+    width: 100% !important;
+    max-width: none !important;
+    background: var(--background);
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(156, 138, 126, 0.1);
+}
+
+.info-card {
+    margin-left: -30px;
+
+}
+
+.change-password {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 2rem;
+    border-top: 1px solid rgba(156, 138, 126, 0.1);
+}
+
+.profile-section {
+    background: var(--gradient-card);
+    border-radius: var(--radius-lg);
+    height: fit-content;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(205, 184, 157, 0.3);
+    transition: all var(--transition-normal);
+}
+
+.profile-section:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--color-red-brown);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-beige);
+}
+
+.info-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(205, 184, 157, 0.2);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--color-dark-brown);
+    font-size: 0.9rem;
+}
+
+.info-value {
+    font-family: var(--font-body);
+    color: var(--color-olive);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.stats-content {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    background: rgba(245, 240, 232, 0.5);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(205, 184, 157, 0.2);
+    transition: all var(--transition-normal);
+}
+
+.stat-item:hover {
+    background: rgba(205, 184, 157, 0.1);
+    transform: translateX(3px);
+}
+
+.stat-label {
+    font-family: var(--font-body);
+    color: var(--color-dark-brown);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.stat-value {
+    font-family: var(--font-heading);
+    color: var(--color-red-brown);
+    font-weight: 700;
+    font-size: 1rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.change-password {
+    background: var(--gradient-card);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(205, 184, 157, 0.3);
+}
+
+.password-form {
+    max-width: 100%;
+    margin: 0;
+}
+
+.success-message {
+    background: rgba(39, 174, 96, 0.1);
+    color: #27ae60;
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    border-left: 4px solid #27ae60;
+    margin-bottom: 1rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.error-message {
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    border-left: 4px solid #e74c3c;
+    margin-bottom: 1rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.error-message {
+    background: rgba(231, 76, 60, 0.1);
+    color: var(--error);
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--error);
+    margin: 1rem 0;
+}
+
+.success-message {
+    background: rgba(39, 174, 96, 0.1);
+    color: var(--success);
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--success);
+    margin: 1rem 0;
+}
+
+/* ----- 4.5. АДМИН-ПАНЕЛЬ (admin.php) ----- */
+.admin-container {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.admin-header {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.admin-header h2 {
+    color: var(--color-white) !important;
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tabs {
+    display: flex;
+    background: var(--accent-color);
+    border-bottom: 1px solid rgba(156, 138, 126, 0.1);
+    flex-wrap: wrap;
+}
+
+.tab {
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-weight: 500;
+    color: var(--text-secondary);
+    border-bottom: 2px solid transparent;
+}
+
+.tab:hover {
+    background: rgba(156, 138, 126, 0.05);
+    color: var(--primary-color);
+}
+
+.tab.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    background: var(--surface);
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(156, 138, 126, 0.1);
+}
+
+.admin-table th {
+    background: var(--accent-color);
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+}
+
+.admin-table th {
+    background: var(--gradient-primary);
+    color: var(--color-white);
+    font-weight: 600;
+}
+
+.admin-table tr:hover {
+    background: rgba(156, 138, 126, 0.02);
+}
+
+.actions-cell {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.empty-table {
+    text-align: center;
+    padding: 2rem;
+    color: var(--color-gray);
+}
+
+/* ----- 4.6. ДЕТАЛЬНАЯ КНИГА (book_detail.php) ----- */
+.book-detail-container {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.book-detail-header {
+    display: grid;
+    gap: 2rem;
+    padding: 2rem;
+    align-items: start;
+    grid-template-columns: 300px 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    background: var(--gradient-card);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.book-cover-large {
+    width: 300px;
+    height: 400px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.book-cover-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.book-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.book-actions-large {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.book-description-full {
+    padding: 2rem;
+    border-top: 1px solid rgba(156, 138, 126, 0.1);
+}
+
+/* Комментарии */
+.comments-section {
+    padding: 2rem;
+    border-top: 1px solid rgba(156, 138, 126, 0.1);
+}
+
+.compact-comments {
+    padding: 1.5rem;
+}
+
+.comment-form {
+    background: var(--background);
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    margin-bottom: 2rem;
+    border: 1px solid rgba(156, 138, 126, 0.1);
+}
+
+.compact-form {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.compact-group {
+    margin-bottom: 1rem;
+}
+
+.compact-select,
+.compact-textarea {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.compact-textarea {
+    min-height: 80px;
+}
+
+.compact-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.compact-list {
+    gap: 0.75rem;
+}
+
+.comment-item {
+    background: var(--gradient-card);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(205, 184, 157, 0.3);
+}
+
+.comment-text {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.comment-author {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.comment-rating {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.star {
+    font-size: 1.2rem;
+    color: #ccc;
+}
+
+.star.filled {
+    color: gold;
+}
+
+.star.half {
+    color: gold;
+    position: relative;
+}
+
+.rating-text {
+    margin-left: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-gray);
+}
+
+.comment-date {
+    color: var(--text-light);
+    font-size: var(--text-sm);
+}
+
+.compact-date {
+    font-size: 0.8rem;
+}
+
+.compact-text {
+    font-size: 0.9rem;
+}
+
+.no-comments {
+    text-align: center;
+    padding: 2rem;
+    color: var(--color-gray);
+}
+
+.compact-no-comments {
+    padding: 1rem;
+}
+
+/* Похожие книги */
+.similar-books {
+    padding: 2rem;
+    border-top: 1px solid rgba(156, 138, 126, 0.1);
+}
+
+.similar-books .books-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px;
+}
+
+/* ----- 4.7. АУТЕНТИФИКАЦИЯ (login.php, register.php) ----- */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.3;
+}
+
+.auth-form {
+    background: var(--color-white) !important;
+    padding: 3rem !important;
+    border-radius: var(--radius-xl) !important;
+    box-shadow: var(--shadow-lg) !important;
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+    border: 2px solid rgba(205, 184, 157, 0.3) !important;
+    z-index: 1;
+    backdrop-filter: blur(10px);
+}
+
+.auth-form h2 {
+    text-align: center;
+    color: var(--color-dark-brown) !important;
+    margin-bottom: 2rem !important;
+    font-size: 2rem !important;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.auth-form .form-group {
+    margin-bottom: 1.5rem !important;
+}
+
+.auth-form .form-group label {
+    color: var(--color-dark-brown) !important;
+    font-weight: 600 !important;
+    margin-bottom: 0.5rem !important;
+    display: block;
+    font-size: 0.95rem;
+}
+
+.auth-form .form-group input {
+
+    width: 100% !important;
+    padding: 1rem 1.25rem !important;
+    border: 2px solid var(--color-beige) !important;
+    border-radius: var(--radius-lg) !important;
+    background: var(--color-light-beige) !important;
+    transition: all var(--transition-normal) !important;
+    font-size: 1rem !important;
+    color: var(--color-dark-brown);
+}
+
+.auth-form .form-group input:focus {
+    border-color: var(--color-olive) !important;
+    box-shadow: 0 0 0 3px rgba(106, 111, 76, 0.1) !important;
+    outline: none !important;
+    background: var(--color-white) !important;
+    transform: translateY(-2px);
+}
+
+.auth-form .btn-primary {
+
+    width: 100% !important;
+    font-size: 1.1rem !important;
+    font-weight: 600;
+    background: var(--gradient-primary) !important;
+    border: none !important;
+    border-radius: var(--radius-lg) !important;
+    transition: all var(--transition-normal) !important;
+}
+
+.auth-form .btn-primary:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: var(--shadow-hover) !important;
+}
+
+.auth-form p {
+    text-align: center !important;
+    margin-top: 2rem !important;
+    color: var(--color-dark-brown) !important;
+    font-size: 0.95rem;
+}
+
+.auth-form a {
+    color: var(--color-olive) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: all var(--transition-normal) !important;
+    position: relative;
+}
+
+.auth-form a:hover {
+    color: var(--color-red-brown) !important;
+    text-decoration: underline !important;
+}
+
+.auth-form {
+    animation: formSlideIn 0.6s ease-out;
+}
+
+/* ============================================ */
+/* ===== 5. УЛУЧШЕНИЯ КАЧЕСТВА ОБЛОЖЕК КНИГ ===== */
+/* ============================================ */
+.book-cover img,
+.recommended-book-cover img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: high-quality;
+    filter: none !important;
+}
+
+.book-card:hover .book-cover img,
+.book-card-slider:hover .book-cover img {
+    transform: scale(1.02);
+}
+
+/* ============================================ */
+/* ===== 6. ФОКУС ДЛЯ ДОСТУПНОСТИ ===== */
+/* ============================================ */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--color-olive);
+    outline-offset: 2px;
+}
+
+
+/* ============================================ */
+/* ===== 8. PRINT СТИЛИ ===== */
+/* ============================================ */
+@media print {
+
+    .navbar,
+    .burger-menu,
+    .mobile-nav,
+    .book-actions,
+    .btn-primary,
+    .btn-secondary {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0;
+        padding: 0;
+    }
+
+    .book-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
+
+/* Статус чтения */
+.reading-status-select {
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--color-beige);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    font-size: 0.9rem;
+    color: var(--color-dark-brown);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    outline: none;
+    /* треугольник */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23422F28' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    background-size: 16px;
+    padding-right: 2.5rem;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.reading-status-select:hover {
+    border-color: var(--color-olive);
+}
+
+.reading-status-select:focus {
+    border-color: var(--color-olive);
+    box-shadow: 0 0 0 3px rgba(106, 111, 76, 0.1);
+}
+
+/* Звёзды рейтинга */
+.rating-stars {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+.rating-star {
+    font-size: 2rem;
+    cursor: pointer;
+    color: #ccc;
+    transition: color 0.2s;
+}
+
+.rating-star.active {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 2px 4px rgba(255, 215, 0, 0.3);
+}
+
+.rating-star.hover {
+    color: #FFD700;
+}
+
+/* Кнопка "Читать далее" */
+.read-more-btn {
+    background: none;
+    border: none;
+    color: var(--color-olive);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 0;
+    margin-top: 0.25rem;
+    text-decoration: underline;
+}
+
+.read-more-btn:hover {
+    color: var(--color-red-brown);
+}
+
+/* Кнопка удаления (корзина) */
+.delete-book-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #e74c3c;
+    transition: color 0.2s;
+    margin-left: auto;
+}
+
+.delete-book-btn:hover {
+    color: #e74c3c;
+    transform: scale(1.05);
+}
+
+/* Стили для авторов в карточках рекомендаций */
+.recommended-book-card .book-author {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+}
+
+/* Новые стили для страницы добавления книги и профиля */
+.btn-icon {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.chapters-container {
+    background: rgba(205, 184, 157, 0.1);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+}
+
+.chapter-item {
+    background: white;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.avatar-box {
+    width: 130px;
+    height: 200px;
+    background: #cdb89d;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.author-header {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+
+
+/* Новые стили для кнопки с вопросом и страницы глав */
+.info-icon {
+    background: #8B4513 !important;
+    color: white !important;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.info-icon:hover {
+    transform: scale(1.05);
+}
+
+.chapters-list {
+    max-width: 800px;
+    margin: 2rem auto;
+}
+
+.chapter-card {
+    background: var(--gradient-card);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.chapters-container {
+    margin: 1rem 0;
+    padding: 1rem;
+    background: rgba(205, 184, 157, 0.1);
+    border-radius: var(--radius-md);
+}
+
+.chapter-item {
+    background: var(--color-white);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-beige);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+}
+
+.chapter-item .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.chapter-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--color-gray);
+    transition: var(--transition-fast);
+}
+
+.btn-icon:hover {
+    color: var(--color-red-brown);
+    transform: scale(1.05);
+}
+
+.counter {
+    font-size: 0.8rem;
+    color: var(--color-gray);
+    text-align: right;
+    margin-top: 0.25rem;
+}
+
+.multi-select-field {
+    position: relative;
+}
+
+.multi-select-input {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border: 2px solid var(--color-beige);
+    border-radius: var(--radius-md);
+    background: white;
+    min-height: 50px;
+    cursor: text;
+}
+
+.multi-select-input .selected-item {
+    background: var(--color-beige);
+    padding: 0.2rem 0.5rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.multi-select-input .selected-item button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    color: var(--color-dark-brown);
+}
+
+.multi-select-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 2px solid var(--color-beige);
+    border-top: none;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 100;
+    background: var(--gradient-card);
+}
+
+.multi-select-dropdown.show {
+    display: block;
+}
+
+.multi-select-option {
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.multi-select-option:hover {
+    background: rgba(205, 184, 157, 0.2);
+}
+
+.multi-select-option input {
+    margin: 0;
+}
+
+.plus-button {
+    background: var(--color-red-brown);
+    color: white;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 0.5rem;
+    padding-bottom: 5px;
+}
+
+.author-header {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.author-avatar {
+    width: 150px;
+    height: 150px;
+    background: var(--color-beige);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    box-shadow: var(--shadow-md);
+}
+
+.author-bio {
+    background: var(--gradient-card);
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    margin-bottom: 2rem;
+}
+
+.subscribe-btn {
+    margin-left: 1rem;
+}
+
+.stats-badge {
+    background: var(--color-olive);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    display: inline-block;
+}
+
+
+.chapters-list {
+    max-width: 800px;
+    margin: 2rem auto;
+}
+
+.chapter-card {
+    background: var(--gradient-card);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.chapter-title {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.chapter-actions a {
+    margin-left: 0.5rem;
+}
+
+
+.multi-select-field {
+    position: relative;
+}
+
+.multi-select-input {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border: 2px solid var(--color-beige);
+    border-radius: var(--radius-md);
+    background: white;
+    min-height: 50px;
+}
+
+.selected-item {
+    background: var(--color-beige);
+    padding: 0.2rem 0.5rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.multi-select-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--gradient-card);
+    border: 2px solid var(--color-beige);
+    border-top: none;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.multi-select-dropdown.show {
+    display: block;
+
+}
+
+.plus-button {
+
+    background: var(--color-red-brown);
+    color: white;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 0.5rem;
+}
+
+.chapters-list {
+    margin-top: 1rem;
+}
+
+.chapter-item {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+
+.success-container {
+    text-align: center;
+    padding: 3rem;
+    max-width: 600px;
+    margin: 2rem auto;
+    background: var(--gradient-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.success-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+
+/* Стили для кнопки с вопросительным знаком в профиле */
+.info-button {
+    background: #8B4513;
+    border: none;
+    border-radius: 50%;
+    width: 23px;
+    height: 23px;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    margin-left: 150px;
+    margin-top: 80px;
+    transition: background 0.2s;
+    position: absolute;
+    display: flex;
+}
+
+.info-button:hover {
+    background: #5D2E0C;
+}
+
+/* Стили для строки статуса и кнопок действий */
+.my-book-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.book-status-badge {
+    background: #f0f0f0;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #333;
+}
+
+.status-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.btn-status {
+    background: #5D2E0C;
+    color: white;
+    border: none;
+    padding: 4px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.2s;
+}
+
+.btn-status:hover {
+    background: #8B4513;
+}
+
+
+.reading-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    background: white;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.reading-container h1 {
+    margin-bottom: 1rem;
+}
+
+.reading-content {
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+hr {
+    margin: 1rem 0;
+}
+
+.profile-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.profile-left {
+    flex: 1;
+    min-width: 200px;
+}
+
+.profile-right {
+    flex: 2;
+    min-width: 300px;
+}
+
+.avatar-box {
+    width: 280px;
+    height: 380px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    background-color: var(--color-beige);
+    transition: var(--transition-normal);
+}
+
+.avatar-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-box:hover {
+    opacity: 0.8;
+    transform: scale(1.02);
+}
+
+.user-info-card {
+    background: var(--gradient-card);
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.registered-date {
+    font-size: 0.7rem;
+    color: var(--color-gray);
+    margin-top: 6px;
+    position: absolute;
+    display: flex;
+}
+
+.registered-date2 {
+    font-size: 0.9rem;
+    color: var(--color-gray);
+    margin-top: -45px;
+    margin-left: 720px;
+    position: absolute;
+    display: flex;
+}
+
+.bottom-section {
+    margin-top: 2rem;
+    border-top: 1.5px solid var(--color-beige);
+    padding-top: 2rem;
+}
+
+.comment-item {
+    background: var(--gradient-card);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: var(--radius-md);
+}
+
+.my-book-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.my-book-actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.status-select,
+.author-status-select {
+    padding: 0.4rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-beige);
+    background: white;
+}
+
+.info-icon {
+    background: #8B4513;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-book-icon {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #e74c3c;
+    transition: transform 0.2s;
+}
+
+.delete-book-icon:hover {
+    transform: scale(1.1);
+}
+
+
+
+/* Единый стиль карточек книг в профиле – идентичен карточкам на главной */
+.profile-container .book-card {
+    background: var(--gradient-card);
+    border-radius: var(--radius-lg);
+    padding: 1.8rem;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-normal);
+    border: 1px solid rgba(205, 184, 157, 0.3);
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    cursor: pointer;
+    width: 320px;
+    margin: 0 auto;
+}
+
+.profile-container .book-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-hover);
+}
+
+.profile-container .book-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0;
+}
+
+.profile-container .book-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem 0;
+    line-height: 1.3;
+}
+
+.profile-container .book-author {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-red-brown);
+    margin-bottom: 0.5rem;
+}
+
+/* ============================================ */
+/* ===== 11. ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ДЛЯ ПРОФИЛЯ ===== */
+/* ============================================ */
+
+/* Уменьшаем отступы в карточках профиля */
+.profile-container .book-details {
+    gap: 0.25rem !important;
+    /* уменьшаем в 2 раза по сравнению с ранее заданным gap:0.5rem */
+}
+
+.profile-container .book-author {
+    margin-bottom: 0 !important;
+    min-height: auto;
+}
+
+/* Текстовый статус (без фона) */
+.book-status-text {
+    font-weight: 500;
+    color: var(--color-dark-brown);
+    margin: 0.25rem 0 0.5rem 0;
+    font-size: 0.85rem;
+}
+
+/* Блок трёх кнопок на одной линии */
+.profile-book-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(205, 184, 157, 0.3);
+    gap: 0.5rem;
+}
+
+/* Кнопка смены статуса (слева) */
+.btn-status-action {
+    border-color: var(--color-red-brown);
+    border-radius: var(--radius-md);
+    background: transparent;
+    border: 2px solid var(--color-red-brown);
+    background: transparent;
+    color: var(--color-red-brown) !important;
+    box-shadow: var(--shadow-sm);
+    padding: 0.6rem 1.5rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.btn-status-action:hover {
+    box-shadow: var(--shadow-hover);
+    background: linear-gradient(135deg, var(--color-red-brown), var(--color-dark-brown)) !important;
+    color: var(--color-white) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Контейнер для иконок справа */
+.action-icons {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* Иконка редактирования */
+.edit-book-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--color-olive);
+    transition: transform var(--transition-fast);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.edit-book-btn:hover {
+    transform: scale(1.05);
+    color: #2c6e2c;
+}
+
+/* Иконка удаления */
+.delete-book-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #e74c3c;
+    transition: transform var(--transition-fast);
+    padding: 0;
+}
+
+.delete-book-btn:hover {
+    transform: scale(1.05);
+    color: #c0392b;
+}
+
+/* ===== УЛУЧШЕНИЕ МУЛЬТИСЕЛЕКТА (ЧЕКБОКС И ТЕКСТ НА ОДНОМ УРОВНЕ) ===== */
+.multi-select-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.multi-select-option input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--color-olive);
+}
+
+.multi-select-option:hover {
+    background: rgba(205, 184, 157, 0.2);
+}
+
+
+/* ===== 14. Статистика на странице автора ===== */
+.author-stats {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+    justify-content: space-between;
+}
+
+.stat-card {
+    background: var(--gradient-card);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.5rem;
+    text-align: center;
+    flex: 1;
+    min-width: 120px;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-normal);
+    border: 1px solid rgba(205, 184, 157, 0.3);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--color-dark-brown);
+    margin-top: 0.5rem;
+}
+
+/* ===== 15. Подписки в профиле ===== */
+.subscriptions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.subscription-item {
+    background: var(--gradient-card);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border: 1px solid rgba(205, 184, 157, 0.3);
+}
+
+.subscription-info h4 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.subscription-info p {
+    margin: 0.25rem 0 0;
+    font-size: 0.85rem;
+    color: var(--color-gray);
+}
+
+.unsubscribe-btn {
+    background: transparent;
+    border: 2px solid var(--color-red-brown);
+    color: var(--color-red-brown);
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.unsubscribe-btn:hover {
+    background: var(--color-red-brown);
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+
+
+
+
+/* ============================================ */
+/* ===== 16. СПЕЦИАЛЬНЫЕ КНОПКИ ДЛЯ РЕДАКТИРОВАНИЯ И ЧЕРНОВИКА ===== */
+/* ============================================ */
+
+.btn-save,
+.btn-otmena {
+    width: 230px;
+    height: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: transparent;
+    color: var(--color-red-brown);
+    border-color: var(--color-red-brown);
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--color-red-brown);
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    font-family: var(--font-body);
+    transition: all var(--transition-fast);
+}
+
+
+.btn-save:hover,
+.btn-otmena:hover {
+    color: var(--color-white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    background: linear-gradient(135deg, var(--color-red-brown), var(--color-dark-brown)) !important;
+}
+
+
+/* ============================================ */
+/* ===== 17. КНОПКА ПОДПИСКИ НА АВТОРА ===== */
+/* ============================================ */
+
+.btn-subscribe {
+    background: var(--gradient-primary) !important;
+    color: var(--color-white) !important;
+    border: 2px solid transparent !important;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body) !important;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-subscribe:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* ============================================ */
+/* ===== 18. АВАТАРКА НА СТРАНИЦЕ АВТОРА ===== */
+/* ============================================ */
+
+.author-avatar {
+    width: 150px;
+    height: 150px;
+    background: var(--color-beige);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+.author-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+
+
+
+
+
+/* ============================================ */
+/* ===== КНОПКА ПОДПИСКИ НА СТРАНИЦЕ АВТОРА ===== */
+/* ============================================ */
+
+.author-stats {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-card {
+    background: var(--gradient-card);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.5rem;
+    text-align: center;
+    flex: 1;
+    min-width: 120px;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-normal);
+    border: 1px solid rgba(205, 184, 157, 0.3);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--color-dark-brown);
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+.subscribe-stat-card {
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1.5rem;
+    min-width: 160px;
+    cursor: default;
+}
+
+.subscribe-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.subscribe-stat-card .btn-subscribe {
+    background: var(--color-white);
+    color: var(--color-red-brown);
+    border: none;
+    padding: 0.6rem 1.2rem;
+    font-weight: 700;
+    width: 100%;
+    transition: all var(--transition-fast);
+}
+
+.subscribe-stat-card .btn-subscribe:hover {
+    background: var(--color-beige);
+    transform: scale(1.02);
+    color: var(--color-dark-brown);
+}
+
+
+/* ============================================ */
+/* ===== СТИЛИ ДЛЯ НОВОЙ СТАТИСТИКИ В ПРОФИЛЕ ===== */
+/* ============================================ */
+
+.stats-cards {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: space-between;
+    margin: 2rem 0 0 0;
+    flex-wrap: wrap;
+}
+
+.stat-card-clickable {
+    flex: 1;
+    min-width: 120px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(94, 38, 17, 0.4);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    padding: 1rem 0.5rem;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    background: rgba(245, 240, 232, 0.6);
+}
+
+.stat-card-clickable:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    background: rgba(245, 240, 232, 0.9);
+}
+
+.stat-card-inner {
+    color: #5E2611;
+}
+
+.stat-title {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.3rem;
+    color: #5E2611;
+}
+
+.stat-number {
+    font-size: 1.5rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--color-red-brown), var(--color-dark-brown));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-detail {
+    font-size: 0.7rem;
+    color: #5E2611;
+    margin-top: 0.3rem;
+}
+
+/* Поле "О себе" в режиме только чтения */
+.bio-readonly {
+    margin-top: 1rem;
+    border-top: 1px solid rgba(205, 184, 157, 0.5);
+    padding-top: 1rem;
+}
+
+.bio-readonly label {
+    font-weight: 600;
+    color: var(--color-dark-brown);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.bio-text {
+    background: rgba(205, 184, 157, 0.1);
+    padding: 0.8rem;
+    border-radius: var(--radius-md);
+    max-height: 150px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--color-dark-brown);
+}
+
+/* Модальные окна для статистики */
+.subscribers-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.subscriber-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem;
+    border-bottom: 1px solid rgba(205, 184, 157, 0.3);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.subscriber-item:hover {
+    background: rgba(205, 184, 157, 0.1);
+}
+
+.subscriber-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-beige);
+    overflow: hidden;
+}
+
+.subscriber-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.subscriber-info strong {
+    color: var(--color-dark-brown);
+}
+
+.subscriber-info span {
+    font-size: 0.8rem;
+    color: var(--color-gray);
+}
+
+.activity-periods {
+    padding: 0.5rem;
+}
+
+.activity-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+}
+
+.activity-table th,
+.activity-table td {
+    padding: 0.6rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(205, 184, 157, 0.3);
+}
+
+.activity-table th {
+    font-weight: 600;
+    color: var(--color-red-brown);
+}
+
+.activity-score-info {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--color-olive);
+}
+
+.books-rating-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.book-rating-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem;
+    border-bottom: 1px solid rgba(205, 184, 157, 0.2);
+}
+
+.book-rating-item .book-title {
+    font-weight: 500;
+    max-width: 70%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.book-rating-item .book-rating {
+    color: var(--color-olive);
+}
+
+.total-rating-line {
+    text-align: center;
+    margin: 0.8rem 0;
+    color: var(--color-beige);
+}
+
+.total-rating {
+    text-align: right;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Кнопка "Редактировать" в профиле */
+.editProfileBtn {
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+    margin-top: -10px;
+    background: var(--color-red-brown); color: white;
+}
+
+
+
+.nav-main-link {
+    color: var(--color-beige) !important;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    transition: var(--transition-normal);
+}
+.nav-main-link:hover {
+    background: rgba(205,184,157,0.1);
+    color: var(--color-white) !important;
+}
